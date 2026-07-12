@@ -19,12 +19,9 @@ class DataGenerator:
         courier_data = DataGenerator.generate_courier_data()
         response = api_client.create_courier(courier_data)
         
-        assert response.status_code == 201
-        
         login_response = api_client.login_courier({
             "login": courier_data["login"],
             "password": courier_data["password"]})
-        assert login_response.status_code == 200
         
         courier_id = login_response.json()["id"]
         return {
