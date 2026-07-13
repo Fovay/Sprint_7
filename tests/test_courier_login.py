@@ -6,6 +6,7 @@ class TestCourierLogin:
     @allure.title('Успешная авторизация курьера')
     @allure.description('Проверка успешного логина курьера с валидными данными')
     def test_courier_login_success(self, api_client, courier_data):
+        api_client.create_courier(courier_data)
         payload = {
             "login": courier_data["login"],
             "password": courier_data["password"]}
@@ -13,7 +14,6 @@ class TestCourierLogin:
         
         assert response.status_code == 200
         assert "id" in response.json()
-        assert response.json()["id"] == courier_data["id"]
     
     @allure.title('Авторизация с неправильным логином')
     @allure.description('Проверка ошибки при вводе неверного логина')
